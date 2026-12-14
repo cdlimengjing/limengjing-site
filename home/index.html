@@ -205,7 +205,7 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:11px;justify-self:start}
 .lg{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:Brand,Noto,sans-serif;font-size:22px;background:conic-gradient(from 210deg,#E8542F,#F3A27A,#E8542F);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 14px -6px rgba(232,84,47,.7);transition:transform .4s var(--out)}
 .brand:hover .lg{transform:rotate(-8deg) scale(1.05)}
-.hlogo{height:54px;width:auto;display:block;overflow:visible}.brand{padding-left:8px}
+.hlogo{height:54px;width:auto;display:block;overflow:visible}.brand{padding-left:8px}.hlogo .px,.hlogo .lt,.hlogo .lc{animation-play-state:paused}.hlogo.go .px,.hlogo.go .lt,.hlogo.go .lc{animation-play-state:running}
 .wm{font-family:Brand,Noto,sans-serif;font-size:26px;line-height:1;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
 .wm em{font-style:normal;color:var(--blue);margin-left:.06em}
 .top nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,32,26,.045);color:var(--mute)}
@@ -229,7 +229,6 @@ section[id]{scroll-margin-top:90px}
 .lmj .rule{stroke:var(--lmj-ink,#14201A);stroke-width:1.6}
 .lmj .px{transform-box:fill-box;transform-origin:center;animation:lmj-in 1.1s cubic-bezier(.22,.9,.3,1) var(--d) both}
 @keyframes lmj-in{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}25%{opacity:1}100%{opacity:1;transform:none}}
-.lmj:hover .px,.lmj.replay .px{animation-name:lmj-in2}
 @keyframes lmj-in2{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}25%{opacity:1}100%{opacity:1;transform:none}}
 .lmj .lt{transform-box:fill-box;transform-origin:50% 100%;animation:lmj-fall .75s cubic-bezier(.55,0,.6,1) var(--d) both}
 @keyframes lmj-fall{0%{opacity:0;transform:translateY(-120px)}15%{opacity:1}80%{transform:translateY(0) scale(1.06,.92)}90%{transform:translateY(-4px) scale(1,1)}100%{opacity:1;transform:none}}
@@ -247,7 +246,6 @@ section[id]{scroll-margin-top:90px}
 73%{transform:translateY(0) rotate(0) scale(-1,1);animation-timing-function:cubic-bezier(.5,0,.5,1)}
 88%{transform:translateY(-3px) rotate(0) scale(0,1)}
 100%{opacity:1;transform:translateY(0) rotate(0) scale(1,1)}}
-.lmj:hover .lt,.lmj.replay .lt{animation-name:lmj-fall2}.lmj:hover .lc,.lmj.replay .lc{animation-name:lmj-c2}
 @media (prefers-reduced-motion:reduce){.lmj .px,.lmj .lt,.lmj .lc{animation:none}}
 @keyframes lmj-fall2{0%{opacity:0;transform:translateY(-120px)}15%{opacity:1}80%{transform:translateY(0) scale(1.06,.92)}90%{transform:translateY(-4px) scale(1,1)}100%{opacity:1;transform:none}}
 @keyframes lmj-c2{
@@ -350,5 +348,5 @@ section[id]{scroll-margin-top:90px}
 </section>
 <div class="end">还有其他可以帮您的吗？<small>© 2026 李梦境AIGC · limengjing.com</small></div>
 <div class="copy" id="copy">微信号已复制</div>
-<script src="main.js"></script>
+<script src="main.js"></script><script src="lmj.js"></script><noscript><style>.hlogo .px,.hlogo .lt,.hlogo .lc{animation:none!important}</style></noscript>
 </body></html>
