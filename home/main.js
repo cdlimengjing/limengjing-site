@@ -31,3 +31,9 @@ function ask(k){if(busy||!A[k])return;busy=true;const [q,a]=A[k];
 document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)ask(c.dataset.k)});
 document.getElementById('inp').addEventListener('click',()=>ask('contact'));
 document.getElementById('wx').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('bAoNImA');const c=document.getElementById('copy');c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1600)});
+
+;(()=>{const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')];
+const f=()=>top.classList.toggle('sc',scrollY>20);addEventListener('scroll',f,{passive:true});f();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&io.observe(t)});
+addEventListener('scroll',()=>{if(scrollY<200)links.forEach(a=>a.classList.remove('on'))},{passive:true});})();
