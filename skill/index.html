@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>李梦境的 Skill｜把好用的方法交给 AI</title>
+<meta name="description" content="李梦境自己做的开源 Agent Skill：limengjingfilm 电影级 AI 视频创作方法、麦味时光锚点一句话点单，持续添加。">
+<meta property="og:title" content="李梦境的 Skill">
+<meta property="og:description" content="把好用的方法做成 AI 能直接用的技能，全部开源。">
+<meta property="og:image" content="https://skill.limengjing.com/img/film.jpg">
+<link rel="canonical" href="https://skill.limengjing.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23E8542F%22/></svg>">
+<style>
+@font-face{font-family:Noto;src:url(f/noto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#DCE5DC;--ink:#14201A;--mute:#5E6E64;--acc:#E8542F;--card:#F7F8F3;--line:#CBD6CB;--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Noto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:34px 56px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.top b{color:var(--ink);font-size:15px}
+.top a:hover{color:var(--acc)}
+.hero{padding:90px 0 60px}
+.hero small{font-size:14px;color:var(--mute);letter-spacing:.04em}
+.hero h1{font-size:clamp(52px,7.5vw,116px);font-weight:900;letter-spacing:-.04em;line-height:1.02;margin:14px 0 22px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:18px;line-height:1.8;color:var(--mute);max-width:34em}
+.count{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+.count i{width:8px;height:8px;border-radius:50%;background:#1FA463;display:inline-block}
+.list{display:grid;gap:22px}
+.sk{display:grid;grid-template-columns:1.1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:transform .45s var(--spring)}
+.sk:hover{transform:translateY(-5px)}
+.sk.dark{background:var(--ink);color:#F7F8F3;border-color:var(--ink)}
+.sk .pic{background:#0d1511;min-height:300px;overflow:hidden}
+.sk .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sk .pic.top img{object-position:top}
+.sk .txt{padding:38px 40px;display:flex;flex-direction:column}
+.tags{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px}
+.tags span{border:1px solid currentColor;opacity:.65;border-radius:99px;padding:3px 11px}
+.sk h2{font-size:clamp(30px,3.2vw,44px);font-weight:900;letter-spacing:-.025em;line-height:1.1;margin:18px 0 6px}
+.sk .one{font-size:17px;font-weight:700;color:var(--acc);margin-bottom:14px}
+.sk ul{list-style:none;font-size:15px;line-height:1.75;opacity:.88}
+.sk li{padding-left:16px;position:relative;margin-bottom:4px}
+.sk li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:26px}
+.btn{font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;background:var(--acc);color:#fff}
+.btn.g{background:transparent;border:1px solid currentColor;color:inherit;opacity:.85}
+.btn:hover{filter:brightness(1.08)}
+.soon{border:1.5px dashed var(--line);border-radius:28px;padding:34px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--mute)}
+.soon b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
+.foot{margin-top:70px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
+.foot a{color:var(--ink);font-weight:700}
+@media (max-width:860px){
+ .wrap{padding:22px 18px 60px}.hero{padding:56px 0 36px}.hero p{font-size:16px}
+ .sk{grid-template-columns:1fr}.sk .pic{min-height:0;aspect-ratio:16/9}.sk .txt{padding:26px 24px}
+ .soon{flex-direction:column;align-items:flex-start;padding:26px 24px}
+ .top nav{display:none}
+}
+</style></head><body>
+<div class="wrap">
+ <header class="top"><a href="https://limengjing.com/"><b>李梦境</b></a><nav><a href="https://limengjing.com/">← 回主页</a></nav></header>
+
+ <section class="hero">
+  <small>AGENT SKILL · 全部开源</small>
+  <h1>把好用的方法，<br><em>交给 AI。</em></h1>
+  <p>自己做片子、写代码时摸索出来的方法，整理成 AI 能直接读懂、直接用的技能包。交给 Codex、Claude Code、WorkBuddy 这类支持 Skill 的 AI 助手，它就能按这套方法干活。</p>
+  <div class="count"><i></i>已上线 2 个，持续添加中</div>
+ </section>
+
+ <section class="list">
+  <article class="sk dark">
+   <div class="pic"><img src="img/film.jpg" alt="limengjingfilm.skill：知 · 感 · 距 · 接"></div>
+   <div class="txt">
+    <div class="tags"><span>AI 视频</span><span>提示词</span><span>v2.1.0</span><span>MIT</span></div>
+    <h2>limengjingfilm</h2>
+    <p class="one">用 AI 拍好一部真人电影。你有想法，它帮你拍成。</p>
+    <ul>
+     <li>一句大白话进去，按导演、摄影、灯光、表演、武指、剪辑逐层推导，出来就是能直接复制的提示词</li>
+     <li>文戏有情绪阶梯和微表情节拍，武戏有招式库和机位黑白名单</li>
+     <li>七十多条「症状 → 原因 → 修法」，拍砸了先找原因再改</li>
+    </ul>
+    <div class="btns"><a class="btn" href="https://github.com/cdlimengjing/limengjingfilm.skill" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+   </div>
+  </article>
+
+  <article class="sk">
+   <div class="pic top"><img src="img/mcd.jpg" alt="麦味时光锚点 · 时光档案"></div>
+   <div class="txt">
+    <div class="tags"><span>麦当劳 MCP</span><span>对话式点单</span><span>参赛作品</span><span>MIT</span></div>
+    <h2>麦味时光锚点</h2>
+    <p class="one">一句话点单，自动省钱，还把你的点餐人生记成时光档案。</p>
+    <ul>
+     <li>说「老样子」，从搜店到最优价订单一气呵成，自动算最省钱的券额组合</li>
+     <li>每次点完沉淀一条时光锚点：时间、门店、花费、省了多少</li>
+     <li>说「平行宇宙」，替你算如果每次都走另一条路会多花多少钱</li>
+    </ul>
+    <div class="btns"><a class="btn" href="https://github.com/cdlimengjing/mcd-time-anchor" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+   </div>
+  </article>
+
+  <div class="soon"><div><b>下一个在路上</b>新的 Skill 做好就放上来。</div><a class="btn g" href="https://github.com/cdlimengjing" target="_blank" rel="noopener">看我的 GitHub ↗</a></div>
+ </section>
+
+ <footer class="foot"><span>© 李梦境 · 邮箱 1411654789@qq.com</span><a href="https://limengjing.com/">回到主页 →</a></footer>
+</div>
+</body></html>
