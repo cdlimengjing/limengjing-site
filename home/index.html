@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>李梦境｜AI 知识博主、AIGC 视频创作者</title>
+<meta name="description" content="李梦境，AI知识博主、AIGC视频创作者，代表作历史科普系列《青史少年志》。做过15年客服体验与流程设计。">
+<meta property="og:title" content="李梦境｜您好，有什么可以帮您？">
+<meta property="og:description" content="李梦境，AI知识博主、AIGC视频创作者，代表作历史科普系列《青史少年志》。做过15年客服体验与流程设计。">
+<meta property="og:image" content="https://limengjing.com/w/qingshi.jpg">
+<link rel="canonical" href="https://limengjing.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23E8542F%22/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"李梦境","alternateName":["李梦境AIGC","李雪烽"],"url":"https://limengjing.com/","description":"李梦境，AI知识博主、AIGC视频创作者，代表作历史科普系列《青史少年志》。做过15年客服体验与流程设计。","jobTitle":"AI知识博主、AIGC视频创作者","email":"mailto:1411654789@qq.com","sameAs":["https://www.douyin.com/user/MS4wLjABAAAA3zjtUCCOeGZTssGLytqRvIhFu36ysMZ0i3dSZU4xvKeMCR624pdLZyX9jXvjxsXb","https://www.xiaohongshu.com/user/profile/558e6492b7ba221f795affdc","https://space.bilibili.com/526400098","https://x.com/ldy15312971","https://lxf.limengjing.com/"]}</script>
+<style>@font-face{font-family:Noto;src:url(f/noto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Kai;src:url(f/kai.woff2) format("woff2");font-display:swap}
+
+:root{--bg:#F3F3EF;--ink:#16181C;--mute:#6C7078;--blue:#2B44FF;--blue2:#8FA0FF;--ok:#1FA463;
+ --out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:Noto,sans-serif;-webkit-font-smoothing:antialiased;cursor:default}
+::selection{background:#d7dcff}
+/* background: 15 years of service phrases */
+.bgtext{position:absolute;height:100vh;inset:-4vh 0 0 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;z-index:0}
+.row{white-space:nowrap;font-weight:250;font-size:clamp(34px,4.6vw,70px);line-height:1.25;color:rgba(22,24,28,.045);display:flex;width:max-content;animation:slide var(--d) linear infinite}
+.row.r{animation-direction:reverse}
+.lane .w:nth-child(3n){width:300px}
+.row span{padding-right:.9em}
+.row .hl{color:rgba(43,68,255,.16)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* layout */
+.page{position:relative;z-index:1;height:100vh;min-height:720px;max-width:1480px;margin:0 auto;padding:34px 56px 40px;display:grid;grid-template-rows:auto 1fr auto}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.top b{font-size:15px;letter-spacing:.02em}
+.top nav{display:flex;gap:30px;color:var(--mute)}
+.status{display:flex;align-items:center;gap:9px;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);position:relative}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ok);opacity:0;animation:ping 2.2s var(--out) infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.stage{position:relative;display:grid;grid-template-columns:1fr 470px;align-items:center;gap:0}
+/* headline with variable weight typing */
+.hello{font-family:Kai;font-size:40px;color:var(--mute);margin-bottom:6px;opacity:0;transform:translateY(8px);transition:opacity .6s var(--out),transform .6s var(--out)}
+.hello.on{opacity:1;transform:none}
+h1{font-size:clamp(70px,10.6vw,176px);line-height:1.02;letter-spacing:-.035em;font-weight:900;position:relative;z-index:1}
+h1 .c{display:inline-block;opacity:0;font-variation-settings:"wght" 100;transform:translateY(.12em);transition:opacity .25s var(--out),transform .5s var(--out),font-variation-settings .7s var(--out)}
+h1 .c.on{opacity:1;transform:none;font-variation-settings:"wght" 900}
+h1 .blue{color:var(--blue)}
+.caret{display:inline-block;width:.07em;height:.82em;background:var(--blue);vertical-align:-.06em;margin-left:.04em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sub{margin-top:30px;font-size:18px;line-height:1.75;color:#45484f;max-width:27em;opacity:0;transition:opacity .8s var(--out) }
+.sub.on{opacity:1}
+.sub em{font-style:normal;color:var(--ink);font-weight:600}
+/* chat window */
+.win{position:relative;z-index:2;margin-left:-120px;height:min(640px,72vh);background:rgba(252,252,250,.96);border-radius:30px;border:1px solid #E4E5E0;
+ box-shadow:0 1px 0 rgba(0,0,0,.03),0 12px 24px -12px rgba(20,24,60,.12),0 50px 90px -40px rgba(20,24,80,.35);display:flex;flex-direction:column;overflow:hidden;
+ transform:translateY(40px) rotate(1.5deg);opacity:0;transition:transform 1s var(--spring),opacity .6s var(--out)}
+.win.on{transform:rotate(0);opacity:1}
+.wh{display:flex;align-items:center;gap:13px;padding:18px 22px;border-bottom:1px solid #ECEDE8}
+.av{width:40px;height:40px;border-radius:50%;background:conic-gradient(from 200deg,var(--blue),var(--blue2),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800}
+.wh b{display:block;font-size:15px}
+.wh small{font-size:12px;color:var(--mute)}
+.tk{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid #DCDDD8;border-radius:999px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.thread{flex:1;padding:22px 20px 6px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;overflow:hidden}
+.sys{align-self:center;font-size:12px;color:var(--mute);margin-bottom:auto}
+.b{max-width:84%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.65;display:none}
+.b.on{display:block;animation:pop .6s var(--spring) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+.b.me{background:#fff;border:1px solid #E8E9E4;border-bottom-left-radius:6px;align-self:flex-start;transform-origin:0 100%}
+.b.you{background:var(--blue);color:#fff;border-bottom-right-radius:6px;align-self:flex-end;transform-origin:100% 100%}
+.cards{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.cards div{background:#F2F3EF;border-radius:12px;padding:9px 10px;font-size:12.5px;line-height:1.45;color:#4a4d54}
+.cards b{display:block;color:var(--ink);font-size:13.5px}
+.work{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.work div{aspect-ratio:16/10;border-radius:12px;background:#222 url(w/mv.jpg) center/cover;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.work div::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
+.work div:nth-child(2){background-image:url(w/qingshi.jpg)}
+.work span{position:absolute;left:9px;bottom:7px;color:#fff;font-size:12px}
+.work i{position:absolute;right:9px;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85)}
+.work i::after{content:"";position:absolute;left:8.5px;top:6.5px;border-left:7px solid #16181C;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.typing{align-self:flex-start;display:none;gap:5px;padding:14px 16px;background:#fff;border:1px solid #E8E9E4;border-radius:20px;border-bottom-left-radius:6px}
+.typing.on{display:flex;animation:pop .4s var(--spring) both}
+.typing i{width:6px;height:6px;border-radius:50%;background:#A9ADB4;animation:hop 1s var(--out) infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+.chips{padding:10px 20px 0;display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13.5px;padding:8px 14px;border-radius:999px;border:1px solid #D3D8F2;background:#fff;color:var(--blue);transition:transform .16s var(--out),background .2s}
+.chip:hover{background:#EEF0FF}
+.chip:active{transform:scale(.96)}
+.input{margin:12px 20px 18px;display:flex;align-items:center;border:1px solid #E2E3DE;border-radius:18px;padding:11px 11px 11px 17px;background:#fff;font-size:14.5px;color:#A2A5AB}
+.send{margin-left:auto;width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
+/* footer stats */
+.foot{display:flex;align-items:flex-end;justify-content:space-between;font-size:13px;color:var(--mute)}
+.stats{display:flex;gap:46px}
+.stats b{display:block;font-size:28px;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.stats b small{font-size:14px;font-weight:600;margin-left:2px}
+.sig{font-family:Kai;font-size:18px;color:var(--ink)}
+
+/* themes */
+
+
+body.sage{--bg:#DCE5DC;--ink:#14201A;--mute:#5E6E64;--blue:#E8542F}
+body.sage .row{color:rgba(20,32,26,.06)} body.sage .row .hl{color:rgba(232,84,47,.22)}
+body.sage .win{background:#F7F8F3;border-color:#CBD6CB}
+body.sage .b.you{background:#14201A} body.sage .chip{color:#14201A;border-color:#BFCDBF}
+body.sage .av{background:conic-gradient(from 200deg,#E8542F,#F3A27A,#E8542F)}
+body.sage .caret{background:#E8542F}
+
+/* works carousel */
+html,body{overflow-x:hidden;overflow-y:auto;height:auto}
+.works{position:relative;z-index:1;padding:110px 0 120px;background:var(--bg)}
+.wtop{max-width:1480px;margin:0 auto 44px;padding:0 56px;display:flex;justify-content:space-between;align-items:flex-end}
+.wtop h2{font-size:clamp(48px,6vw,96px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.wtop p{font-size:15px;color:var(--mute)}
+.track{overflow:hidden;padding:12px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lane{display:flex;gap:18px;width:max-content;animation:slide 60s linear infinite}
+.lane.rev{animation-direction:reverse;animation-duration:70s}
+.track:hover .lane{animation-play-state:paused}
+.w{position:relative;width:380px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;flex:none;background:#222;
+ box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 30px -20px rgba(20,24,60,.45);transition:transform .45s var(--spring),box-shadow .3s var(--out)}
+.w img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--out),filter .5s var(--out);filter:saturate(.92)}
+.w figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 13px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;display:flex;justify-content:space-between;align-items:baseline;transform:translateY(8px);opacity:.0;transition:opacity .3s var(--out),transform .4s var(--out)}
+.w figcaption b{font-size:16px}.w figcaption span{font-size:12px;opacity:.8}
+.w:hover{transform:translateY(-8px) scale(1.04);z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 50px -24px rgba(20,24,60,.6)}
+.w:hover img{transform:scale(1.06);filter:none}
+.w:hover figcaption{opacity:1;transform:none}
+.w figcaption{opacity:1;transform:none}
+@media (max-width:760px){.wtop{padding:0 18px;flex-direction:column;align-items:flex-start;gap:10px}.w{width:260px;border-radius:14px}.works{padding:64px 0 70px}}
+@media (prefers-reduced-motion:reduce){.row{animation:none}*{transition-duration:0s!important}}
+@media (max-width:760px){
+ html,body{overflow:auto;height:auto}
+ .page{height:auto;padding:20px 18px 26px;gap:22px}
+ .top nav{display:none}
+ .stage{grid-template-columns:1fr;gap:26px}
+ .hello{font-size:24px}
+ h1{font-size:58px}
+ .sub{font-size:15.5px;margin-top:18px}
+ .win{margin-left:0;height:auto}
+ .thread{padding:18px 14px 4px;justify-content:flex-start}
+ .sys{margin-bottom:0}
+ .cards{grid-template-columns:1fr}
+ .chips{padding:10px 14px 0}.input{margin:12px 14px 14px}
+ .wh small{display:none}
+ .stats{gap:24px}.stats b{font-size:22px}
+ .foot{flex-direction:column;align-items:flex-start;gap:16px}
+ .row{font-size:30px}
+}
+
+a{color:inherit;text-decoration:none}
+.top nav a{transition:color .2s}.top nav a:hover{color:var(--ink)}
+.chip{cursor:pointer;font-family:inherit}body.sage .chip:hover{background:#E4ECE4}body.sage .chip:active{background:#D5E0D5}
+.bgtext{overflow:hidden}html,body{overflow-x:clip}
+.b a.lk{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600;border-bottom:1.5px solid currentColor}
+.b.you a.lk{color:#fff}
+.thread{overflow-y:auto;scrollbar-width:none;justify-content:flex-start!important}.thread>.sys{margin-top:auto}.thread::-webkit-scrollbar{display:none}
+.input{cursor:pointer}
+/* sections */
+.sec2{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:110px 56px}
+.sec2 h2{font-size:clamp(48px,6vw,96px);font-weight:900;letter-spacing:-.035em;line-height:1;margin-bottom:18px}
+.sec2 .lead{font-size:17px;color:var(--mute);max-width:36em;line-height:1.75;margin-bottom:46px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tl div{background:#F7F8F3;border:1px solid #CBD6CB;border-radius:22px;padding:22px 22px 24px;transition:transform .45s var(--spring)}
+.tl div:hover{transform:translateY(-6px)}
+.tl small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl b{display:block;font-size:26px;font-weight:900;margin:6px 0 4px;letter-spacing:-.02em}
+.tl i{display:block;font-style:normal;font-size:14px;color:var(--blue);font-weight:600;margin-bottom:12px}
+.tl p{font-size:14.5px;line-height:1.7;color:#3a463f}
+.tl p em{font-style:normal;color:var(--ink);font-weight:800}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:38px;font-size:17px;font-weight:700;background:var(--ink);color:#F7F8F3;border-radius:999px;padding:15px 26px;transition:transform .3s var(--spring)}
+.more:hover{transform:translateX(4px)}
+.make{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mk.wide{grid-column:1/-1;min-height:0}
+.mk{background:var(--ink);color:#F7F8F3;border-radius:26px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px;transition:transform .45s var(--spring)}
+.mk:hover{transform:translateY(-6px)}
+.mk.l{background:#F7F8F3;color:var(--ink);border:1px solid #CBD6CB}
+.mk small{font-size:13px;opacity:.7}
+.mk b{font-size:36px;font-weight:900;letter-spacing:-.02em;display:block;margin:8px 0 10px}
+.mk p{font-size:15px;line-height:1.75;opacity:.85;max-width:30em}
+.mk span{margin-top:22px;font-weight:700;color:var(--blue)}
+.ct2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.card{background:#F7F8F3;border:1px solid #CBD6CB;border-radius:26px;padding:30px 34px}
+.card h3{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:16px}
+.card .big{font-size:clamp(22px,2.4vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:break-all}
+.card .big a{border-bottom:3px solid var(--blue)}
+.card .big + .big{margin-top:10px}
+.card .big small{font-size:15px;font-weight:500;color:var(--mute);margin-right:12px}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plats a{display:flex;justify-content:space-between;align-items:center;border:1px solid #CBD6CB;border-radius:16px;padding:16px 18px;font-weight:700;font-size:17px;background:#fff;transition:background .2s,transform .3s var(--spring)}
+.plats a:hover{background:var(--ink);color:#F7F8F3;transform:translateY(-3px)}
+.plats a i{font-style:normal;font-weight:400;font-size:13px;opacity:.6}
+.end{position:relative;z-index:1;text-align:center;padding:40px 20px 70px;font-family:Kai;font-size:22px}
+.end small{display:block;font-family:Noto;font-size:13px;color:var(--mute);margin-top:12px}
+.copy{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s var(--out);z-index:9;pointer-events:none}
+.copy.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){.tl{grid-template-columns:repeat(2,1fr)}.tl div:last-child{grid-column:span 2}}
+@media (max-width:760px){
+ .sec2{padding:64px 18px}.sec2 .lead{font-size:15.5px;margin-bottom:28px}
+ .tl{grid-template-columns:1fr}.tl div:last-child{grid-column:auto}
+ .make,.ct2,.plats{grid-template-columns:1fr}
+ .mk{padding:26px;min-height:0}.mk b{font-size:28px}.card{padding:24px}
+ .top nav{display:none}
+}
+</style></head><body class="sage">
+<div class="bgtext" id="bg"></div>
+<div class="page">
+ <div class="top"><b>李梦境</b><nav><a href="#exp">经历</a><a href="#works">AI 作品</a><a href="#make">在做</a><a href="#contact">合作</a></nav><span class="status"><span class="dot"></span>在线，通常秒回</span></div>
+ <div class="stage">
+  <div>
+   <div class="hello" id="hello">您好，</div>
+   <h1 id="h1"></h1>
+   <p class="sub" id="sub">这句话我说了 <em>15 年</em>。客服服务体验、流程设计、产品体验运营是主业，AI 知识分享是副业。有什么想问的，直接问。</p>
+  </div>
+  <div class="win" id="win">
+   <div class="wh"><div class="av">李</div><div><b>李梦境</b><small>服务体验顾问，AI 知识博主</small></div><div class="tk">工单 LMJ-0001</div></div>
+   <div class="thread" id="th">
+    <div class="sys" id="sys">今天你发起了咨询</div>
+    <div class="b you">你好，你是做什么的？</div>
+    <div class="b me">你好！我做了 15 年和「体验」有关的事：听用户在哪卡住，把流程重新画顺，再让产品跟着改。
+     <div class="cards"><div><b>服务体验</b>找到真正卡住的地方</div><div><b>流程设计</b>让对的事一次做对</div><div><b>体验运营</b>用数据证明变好了</div></div></div>
+    <div class="b you">那 AI 呢？</div>
+    <div class="b me">最近在用 AI 做 MV 和历史科普，挑两个给你：
+     <div class="work"><div><i></i></div><div><i></i></div></div></div>
+    <div class="typing" id="ty"><i></i><i></i><i></i></div>
+   </div>
+   <div class="chips" id="chips"><button class="chip" data-k="works">看全部 AI 作品</button><button class="chip" data-k="exp">15 年的经历</button><button class="chip" data-k="game">你还做过什么</button><button class="chip" data-k="contact">怎么找你合作</button></div>
+   <div class="input" id="inp">输入你的问题…<span class="send"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+ </div>
+ <div class="foot">
+  <div class="stats"><div>服务体验<b>15<small>年</small></b></div><div>工单处理<b>永远<small>在线</small></b></div><div>AI 作品<b>持续更新</b></div></div>
+  <div class="sig">还有其他可以帮您的吗？</div>
+ </div>
+</div>
+
+<section class="sec2" id="exp">
+ <h2>15 年的经历</h2>
+ <p class="lead">从一线电话客服做起，一路做到服务项目负责人、体验运营专家。现在负责部门的 AI 化转型。</p>
+ <div class="tl">
+  <div><small>2011 – 2020</small><b>京东</b><i>一线客服 → 服务项目经理</i><p>8 年 4 个月，7 个岗位。Jshop 机器客服满意度从不到 70% 做到 <em>98%</em>。</p></div>
+  <div><small>2020</small><b>云集</b><i>服务运营专家</i><p>设计平台首个价格防呆体系；自营订单 CPO 同比 <em>−30%</em>。</p></div>
+  <div><small>2020 – 2021</small><b>滴滴 · 橙心优选</b><i>服务体验</i><p>3 个月 0→1 搭全场景服务 SOP；场景 AHT <em>850s → 470s</em>。</p></div>
+  <div><small>2021 – 2022</small><b>阿里 · 盒马</b><i>客户体验专家</i><p>区域 NPS 从 39–42 提到 <em>48</em>，全国排名从垫底到中游。</p></div>
+  <div><small>2022 – 至今</small><b>美团</b><i>体验运营专家 · 部门 AI 化转型负责人</i><p>用 AI 全量分析工单，诊断周期从 2–3 周变成 <em>实时</em>。</p></div>
+ </div>
+ <a class="more" href="https://lxf.limengjing.com/">看完整简历 →</a>
+</section>
+
+<section class="works" id="works">
+ <div class="wtop"><h2>做过的片子</h2><p>全部由我用 AI 工具独立完成：生图、图生视频、配音、配乐到成片。</p></div>
+ <div class="track"><div class="lane"><figure class="w"><img src="w/mv.jpg" alt="终不似少年游" loading="lazy"><figcaption><b>终不似少年游</b><span>AI MV</span></figcaption></figure><figure class="w"><img src="w/luzhou.jpg" alt="爷爷的嘴歪了" loading="lazy"><figcaption><b>爷爷的嘴歪了</b><span>AI 短剧</span></figcaption></figure><figure class="w"><img src="w/pnp.jpg" alt="P=NP" loading="lazy"><figcaption><b>P=NP</b><span>科幻短片</span></figcaption></figure><figure class="w"><img src="w/sky.jpg" alt="原理系列" loading="lazy"><figcaption><b>原理系列</b><span>科普动画</span></figcaption></figure><figure class="w"><img src="w/lidong.jpg" alt="立冬" loading="lazy"><figcaption><b>立冬</b><span>节气科普</span></figcaption></figure><figure class="w"><img src="w/qingshi.jpg" alt="青史少年志" loading="lazy"><figcaption><b>青史少年志</b><span>品牌视觉</span></figcaption></figure><figure class="w"><img src="w/wdycover.jpg" alt="韦东奕获奖" loading="lazy"><figcaption><b>韦东奕获奖</b><span>热点解读</span></figcaption></figure><figure class="w"><img src="w/apec.jpg" alt="APEC 一图看懂" loading="lazy"><figcaption><b>APEC 一图看懂</b><span>解说动画</span></figcaption></figure><figure class="w"><img src="w/mv.jpg" alt="终不似少年游" loading="lazy"><figcaption><b>终不似少年游</b><span>AI MV</span></figcaption></figure><figure class="w"><img src="w/luzhou.jpg" alt="爷爷的嘴歪了" loading="lazy"><figcaption><b>爷爷的嘴歪了</b><span>AI 短剧</span></figcaption></figure><figure class="w"><img src="w/pnp.jpg" alt="P=NP" loading="lazy"><figcaption><b>P=NP</b><span>科幻短片</span></figcaption></figure><figure class="w"><img src="w/sky.jpg" alt="原理系列" loading="lazy"><figcaption><b>原理系列</b><span>科普动画</span></figcaption></figure><figure class="w"><img src="w/lidong.jpg" alt="立冬" loading="lazy"><figcaption><b>立冬</b><span>节气科普</span></figcaption></figure><figure class="w"><img src="w/qingshi.jpg" alt="青史少年志" loading="lazy"><figcaption><b>青史少年志</b><span>品牌视觉</span></figcaption></figure><figure class="w"><img src="w/wdycover.jpg" alt="韦东奕获奖" loading="lazy"><figcaption><b>韦东奕获奖</b><span>热点解读</span></figcaption></figure><figure class="w"><img src="w/apec.jpg" alt="APEC 一图看懂" loading="lazy"><figcaption><b>APEC 一图看懂</b><span>解说动画</span></figcaption></figure></div></div>
+ <div class="track"><div class="lane rev"><figure class="w"><img src="w/trust.jpg" alt="离岸信托" loading="lazy"><figcaption><b>离岸信托</b><span>财经科普</span></figcaption></figure><figure class="w"><img src="w/atushi.jpg" alt="阿图什杯" loading="lazy"><figcaption><b>阿图什杯</b><span>封面设计</span></figcaption></figure><figure class="w"><img src="w/glossary.jpg" alt="AI 名词 E01" loading="lazy"><figcaption><b>AI 名词 E01</b><span>知识栏目</span></figcaption></figure><figure class="w"><img src="w/gpt6.jpg" alt="GPT6" loading="lazy"><figcaption><b>GPT6</b><span>封面设计</span></figcaption></figure><figure class="w"><img src="w/alliance.jpg" alt="联盟宣传片" loading="lazy"><figcaption><b>联盟宣传片</b><span>宣传片</span></figcaption></figure><figure class="w"><img src="w/lol.jpg" alt="国服选手" loading="lazy"><figcaption><b>国服选手</b><span>直播封面</span></figcaption></figure><figure class="w"><img src="w/taikooli.jpg" alt="太古里 3D" loading="lazy"><figcaption><b>太古里 3D</b><span>三维动画</span></figcaption></figure><figure class="w"><img src="w/trust.jpg" alt="离岸信托" loading="lazy"><figcaption><b>离岸信托</b><span>财经科普</span></figcaption></figure><figure class="w"><img src="w/atushi.jpg" alt="阿图什杯" loading="lazy"><figcaption><b>阿图什杯</b><span>封面设计</span></figcaption></figure><figure class="w"><img src="w/glossary.jpg" alt="AI 名词 E01" loading="lazy"><figcaption><b>AI 名词 E01</b><span>知识栏目</span></figcaption></figure><figure class="w"><img src="w/gpt6.jpg" alt="GPT6" loading="lazy"><figcaption><b>GPT6</b><span>封面设计</span></figcaption></figure><figure class="w"><img src="w/alliance.jpg" alt="联盟宣传片" loading="lazy"><figcaption><b>联盟宣传片</b><span>宣传片</span></figcaption></figure><figure class="w"><img src="w/lol.jpg" alt="国服选手" loading="lazy"><figcaption><b>国服选手</b><span>直播封面</span></figcaption></figure><figure class="w"><img src="w/taikooli.jpg" alt="太古里 3D" loading="lazy"><figcaption><b>太古里 3D</b><span>三维动画</span></figcaption></figure></div></div>
+</section>
+
+<section class="sec2" id="make">
+ <h2>还在做的事</h2>
+ <p class="lead">除了拍片子，也用 AI 写代码、测工具，把好用的方法留下来。</p>
+ <div class="make">
+  <a class="mk" href="https://word.limengjing.com/"><div><small>Vibe Coding · 网页游戏</small><b>背单词擂台</b><p>两个人在教室一体机上抢答背单词，答对就出招，连对放大招。词性、词义、翻译、填空四种题型。</p></div><span>去玩一局 →</span></a>
+  <a class="mk l" href="https://earthonline.limengjing.com/"><div><small>Vibe Coding · 人生模拟游戏</small><b>地球 online</b><p>以真实统计数字打底的人生模拟：从中国地图上的某个角落出生，读书、挣钱、结婚、写信，一直走到老。生在哪里，你选不了。</p></div><span>开始这一生 →</span></a>
+  <a class="mk l" href="https://qm.limengjing.com/"><div><small>Vibe Coding · 手机取名工具</small><b>予名</b><p>循典取意，因愿成名。每个候选名都讲清出处、字义、读音和字形，能听读，能放在一起比。</p></div><span>去取个名 →</span></a>
+  <a class="mk" href="https://skill.limengjing.com/"><div><small>Agent Skill · 开源</small><b>我做的 Skill</b><p>把好用的方法做成 AI 能直接用的技能：用大白话拍真人电影的 limengjingfilm，一句话点麦当劳的麦味时光锚点，还在持续添加。</p></div><span>看全部 Skill →</span></a>
+  <div class="mk l wide"><div><small>AI 科普</small><b>小白 AI 扫盲课 · 偶遇一个原理</b><p>两季原创动画，用大白话给完全不懂的人讲清 AI 是什么、怎么用；24 集原理科普。</p></div><span>在抖音、小红书、B站更新</span></div>
+ </div>
+</section>
+
+<section class="sec2" id="contact">
+ <h2>怎么找我合作</h2>
+ <p class="lead">AI 视频定制、AI 落地经验交流、服务体验咨询，都可以聊。</p>
+ <div class="ct2">
+  <div class="card"><h3>直接联系</h3>
+   <div class="big"><small>邮箱</small><a href="mailto:1411654789@qq.com">1411654789@qq.com</a></div>
+   <div class="big"><small>微信</small><a href="#" id="wx">bAoNImA</a></div>
+  </div>
+  <div class="card"><h3>在这些地方看我更新</h3>
+   <div class="plats">
+    <a href="https://www.douyin.com/user/MS4wLjABAAAA3zjtUCCOeGZTssGLytqRvIhFu36ysMZ0i3dSZU4xvKeMCR624pdLZyX9jXvjxsXb" target="_blank" rel="noopener">抖音<i>@李梦境 ↗</i></a>
+    <a href="https://www.xiaohongshu.com/user/profile/558e6492b7ba221f795affdc" target="_blank" rel="noopener">小红书<i>@李梦境 ↗</i></a>
+    <a href="https://space.bilibili.com/526400098" target="_blank" rel="noopener">B站<i>@李梦境 ↗</i></a>
+    <a href="https://x.com/ldy15312971" target="_blank" rel="noopener">X<i>@ldy15312971 ↗</i></a>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="end">还有其他可以帮您的吗？<small>© 2026 李梦境 · limengjing.com</small></div>
+<div class="copy" id="copy">微信号已复制</div>
+<script src="main.js"></script>
+</body></html>
