@@ -58,16 +58,55 @@ async function callAI(v){
   if(!r.ok)return null;const d=await r.json();
   return d&&!d.fallback&&typeof d.reply==='string'&&d.reply.trim()?{reply:d.reply.slice(0,600),sig:typeof d.sig==='string'?d.sig:''}:null}
  catch(e){return null}finally{clearTimeout(tm)}}
+/* ===== 动效 1：等回答时说碎碎念，回答回来按字蹦出来；用户开了「减少动态效果」就全部直接显示 ===== */
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const CHAT=['翻小本本中…','在想怎么吹自己…','快了快了，在核队服…','16 年的事有点多，挑重点…','打字慢，别催别催…','这题我会，组织下语言…','先抿口茶，马上…','老客服的毛病，先把话术过一遍…'];
+const tt=ty.querySelector('.tt');let chatT=0,chatI=0;
+function chatterOn(){ty.classList.add('on','ai');th.scrollTop=th.scrollHeight;if(RM){tt.textContent='正在输入…';return}
+ chatI=Math.floor(Math.random()*CHAT.length);tt.textContent=CHAT[chatI];clearInterval(chatT);
+ chatT=setInterval(()=>{tt.classList.add('sw');setTimeout(()=>{chatI=(chatI+1)%CHAT.length;tt.textContent=CHAT[chatI];tt.classList.remove('sw');th.scrollTop=th.scrollHeight},220)},2100)}
+function chatterOff(){clearInterval(chatT);chatT=0;tt.classList.remove('sw');ty.classList.remove('on','ai');tt.textContent='正在输入…'}
+// 把已经安全拼好的节点（src 里）一点点搬进气泡：文字按字出，链接、换行整段出。只动 Text 节点的 data，不碰 innerHTML
+function streamInto(m,src,done){
+ const q=[...src.childNodes];
+ if(RM){q.forEach(n=>m.appendChild(n));th.scrollTop=th.scrollHeight;done();return}
+ const plain=n=>n.nodeType===3||(n.nodeType===1&&n.tagName==='SPAN'&&!n.querySelector('a'));
+ const total=q.reduce((t,n)=>t+(plain(n)?n.textContent.length:0),0);
+ const per=total>110?Math.max(5,2800/total):25;
+ let shown=0,t0=performance.now(),cur=null,full='',k=0;
+ function next(){const n=q.shift();if(!n)return false;
+  if(plain(n)){full=n.textContent;k=0;if(n.nodeType===3){cur=document.createTextNode('');m.appendChild(cur)}else{const s=n.cloneNode(false);cur=document.createTextNode('');s.appendChild(cur);m.appendChild(s)}}
+  else{if(n.nodeType===1&&n.tagName!=='BR')n.classList.add('pop');m.appendChild(n);cur=null}
+  return true}
+ function step(now){const want=Math.floor((now-t0)/per);
+  while(shown<want){if(!cur){if(!next()){th.scrollTop=th.scrollHeight;done();return}continue}
+   const take=Math.min(full.length-k,want-shown);k+=take;shown+=take;cur.data=full.slice(0,k);if(k>=full.length)cur=null}
+  th.scrollTop=th.scrollHeight;requestAnimationFrame(step)}
+ requestAnimationFrame(step)}
 async function askAI(v){if(busy)return;busy=true;
  const u=document.createElement('div');u.className='b you on';u.textContent=v;th.insertBefore(u,ty);th.scrollTop=th.scrollHeight;
- const t0=Date.now();setTimeout(()=>{ty.classList.add('on','ai');th.scrollTop=th.scrollHeight},350);
+ const t0=Date.now();const tw=setTimeout(chatterOn,350);
  const res=await callAI(v);
- setTimeout(()=>{ty.classList.remove('on','ai');const m=document.createElement('div');m.className='b me on';
-  if(res){m.classList.add('ai');renderReply(m,res.reply);H.push({role:'user',content:v},{role:'assistant',content:res.reply,sig:res.sig});while(H.length>6)H.shift()}
-  else m.innerHTML=localAnswer(v); // 回退：只用本文件里写死的关键词答案，不含任何接口返回的内容
-  th.insertBefore(m,ty);th.scrollTop=th.scrollHeight;busy=false},Math.max(0,1300-(Date.now()-t0)))}
-f.addEventListener('submit',e=>{e.preventDefault();const v=qi.value.trim().slice(0,150);if(!v||busy)return;qi.value='';askAI(v)});
-document.getElementById('wx').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('bAoNImA');const c=document.getElementById('copy');c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1600)});
+ setTimeout(()=>{clearTimeout(tw);chatterOff();const m=document.createElement('div');m.className='b me on';const src=document.createElement('div');
+  if(res){m.classList.add('ai');renderReply(src,res.reply);H.push({role:'user',content:v},{role:'assistant',content:res.reply,sig:res.sig});while(H.length>6)H.shift()}
+  else src.innerHTML=localAnswer(v); // 回退：只用本文件里写死的关键词答案，不含任何接口返回的内容
+  th.insertBefore(m,ty);th.scrollTop=th.scrollHeight;streamInto(m,src,()=>{busy=false})},Math.max(0,1300-(Date.now()-t0)))}
+/* ===== 彩蛋：输入「老样子」不调接口，直接回麦当劳的梗 ===== */
+const OLD='好嘞，老样子一份！板烧鸡腿堡套餐，可乐少冰，薯条要刚出锅那批——等等，这是我的个人主页，不是麦当劳柜台。\n不过这句我还真接得住：我做了个 Skill 叫「麦味时光锚点」，你跟 AI 说一句「老样子」，它从搜店一路帮你下到最省钱的那一单，顺手把这顿记进你的点餐时光档案。开源在 skill.limengjing.com，拿去用，别客气。';
+const isOld=v=>v.replace(/[\s\p{P}\p{S}]/gu,'')==='老样子';
+function askOld(v){if(busy)return;busy=true;
+ const u=document.createElement('div');u.className='b you on';u.textContent=v;th.insertBefore(u,ty);th.scrollTop=th.scrollHeight;
+ setTimeout(()=>{ty.classList.add('on','ai');tt.textContent=RM?'正在输入…':'这单我熟…';th.scrollTop=th.scrollHeight},350);
+ setTimeout(()=>{chatterOff();const m=document.createElement('div');m.className='b me on ai';const src=document.createElement('div');renderReply(src,OLD);
+  th.insertBefore(m,ty);th.scrollTop=th.scrollHeight;streamInto(m,src,()=>{busy=false})},1400)}
+f.addEventListener('submit',e=>{e.preventDefault();const v=qi.value.trim().slice(0,150);if(!v||busy)return;qi.value='';if(isOld(v))askOld(v);else askAI(v)});
+/* ===== 复制邮箱 / 微信：复制 + 提示 + 按钮处炸一小撮像素（像素在 motion.js） ===== */
+function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(()=>{});return}}catch(e){}
+ try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}catch(e){}}
+let copyT=0;
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-copy]');if(!el)return;e.preventDefault();copyText(el.dataset.copy);
+ const c=document.getElementById('copy');c.classList.add('on');clearTimeout(copyT);copyT=setTimeout(()=>c.classList.remove('on'),1800);
+ window.lmjFx&&window.lmjFx.burst(el)});
 
 ;(()=>{const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')];
 const f=()=>top.classList.toggle('sc',scrollY>20);addEventListener('scroll',f,{passive:true});f();

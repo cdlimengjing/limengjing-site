@@ -223,6 +223,79 @@ section[id]{scroll-margin-top:90px}
 @media (max-width:760px){.top{top:10px;width:calc(100% - 20px);height:58px;border-radius:15px}.status{display:none}.cta{height:36px;padding:0 14px;font-size:13px}.lg{width:34px;height:34px;font-size:19px;border-radius:11px}.wm{font-size:21px}.hlogo{height:44px}.page{padding-top:88px!important}}
 .stage{}
 @media (max-width:1000px){.stage{grid-template-columns:1fr;gap:26px}.win{margin-left:0}}
+/* ===== 动效 6 件套（2026-12-15）：默认就是最终状态；只有 motion.js 判断可以播时才给元素加「待播」类 ===== */
+:root{--px1:#F6C343;--px2:#F29A38;--px3:#E8542F;--px4:#E2457A;--px5:#B04AC9}
+/* 1 碎碎念 */
+.typing.ai .tt{line-height:1.45;font-size:13.5px;color:#6E7A72;transition:opacity .22s var(--out),transform .22s var(--out)}
+.typing .tt.sw{opacity:0;transform:translateY(5px)}
+.b.me .pop{display:inline-block;animation:lkpop .45s var(--spring) both}
+@keyframes lkpop{from{opacity:0;transform:translateY(6px) scale(.92)}to{opacity:1;transform:none}}
+/* 2 数字：改前划掉，改后翻上来 */
+.tl .was{position:relative;white-space:nowrap;color:#6B7A70}
+.tl .was::after{content:"";position:absolute;left:-1px;right:-1px;top:54%;height:2px;border-radius:2px;background:#E8542F;transform-origin:0 50%}
+.tl .now{display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl .mx .was{color:inherit;transition:color .5s var(--out)}
+.tl .mx .was::after{transform:scaleX(0);transition:transform .42s cubic-bezier(.65,0,.35,1)}
+.tl .mx .now{color:transparent;background:repeating-linear-gradient(90deg,rgba(232,84,47,.38) 0 5px,transparent 5px 7px) 0 62%/100% 5px no-repeat}
+.tl .mx.m1 .was{color:#E8542F}
+.tl .mx.m2 .was{color:#6B7A70}.tl .mx.m2 .was::after{transform:scaleX(1)}
+.tl .mx.m3 .now{color:#E8542F;background-size:100% 0;animation:nroll .5s var(--spring) both;transition:color .6s var(--out)}
+.tl .mx.m4 .now{color:var(--ink);transition:color .8s var(--out)}
+.tl .mx.m3 .now.flip{animation:nflip .55s var(--out) both}
+@keyframes nroll{from{transform:translateY(.55em);opacity:0}to{transform:none;opacity:1}}
+@keyframes nflip{0%{transform:perspective(200px) rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
+/* 3 时间线存档 */
+.tl{position:relative}
+.tl>div{position:relative;transition:transform .45s var(--spring),border-color .5s var(--out)}
+.tlr{position:absolute;left:0;top:-24px;height:3px;pointer-events:none;z-index:1}
+.tlr .rtk{position:absolute;inset:0;background:rgba(20,32,26,.12);border-radius:2px}
+.tlr .fl{position:absolute;left:0;top:0;height:100%;width:100%;background:#E8542F;border-radius:2px;transform-origin:0 50%;transform:scaleX(var(--p,1))}
+.tlr .nd{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:#EEF1EA;border:2px solid #B9C6BA;transition:background .25s,border-color .25s}
+.tlr .nd.on{background:#E8542F;border-color:#E8542F}
+.tlr .nd.ding{animation:nding .6s var(--spring)}
+.tlr .nd.ding::after{content:"";position:absolute;inset:-4px;border:2px solid #E8542F;animation:nring .7s var(--out) forwards}
+@keyframes nding{0%{transform:scale(1)}40%{transform:scale(1.7) rotate(45deg)}100%{transform:none}}
+@keyframes nring{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+.tl>div.lit{border-color:rgba(232,84,47,.45)}
+.tl>div.lit small{color:#C2461F}
+.tl>div.ding{animation:cding .8s var(--out)}
+@keyframes cding{0%{box-shadow:0 0 0 0 rgba(232,84,47,.45)}100%{box-shadow:0 0 0 16px rgba(232,84,47,0)}}
+.tl .sv{position:absolute;top:18px;right:16px;font-size:12px;font-weight:700;color:#E8542F;background:rgba(232,84,47,.1);border-radius:6px;padding:3px 8px;letter-spacing:.04em}
+.tl .sv.in{animation:lkpop .5s var(--spring) both}
+@media (max-width:1100px){
+ .tl{padding-left:28px}
+ .tlr{left:7px;top:0;width:3px;height:auto}
+ .tlr .fl{width:100%;height:100%;transform-origin:50% 0;transform:scaleY(var(--p,1))}
+ .tlr .nd{left:50%;top:auto}
+}
+/* 4 像素引路：标题 + 滚动进度条 */
+.h2a{position:relative}
+.h2a.wait{opacity:0;transform:translateY(24px)}
+.h2a.rise{opacity:1;transform:none;transition:opacity .55s var(--out),transform .8s var(--spring)}
+.pxs{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.pxs i{position:absolute;display:block;width:var(--s);height:var(--s)}
+.sp{position:absolute;left:20px;right:20px;bottom:3px;height:4px;pointer-events:none;
+ background:linear-gradient(90deg,#F6C343,#F29A38 25%,#E8542F 50%,#E2457A 75%,#B04AC9);
+ -webkit-mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);
+ clip-path:inset(0 calc(100% - var(--sp,0%)) 0 0)}
+/* 5 复制 */
+.cp{margin-left:10px;vertical-align:middle;font:600 13px/1 Noto,sans-serif;color:var(--ink);background:#fff;border:1px solid #CBD6CB;border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .2s,transform .2s var(--out);white-space:nowrap}
+.cp:hover{background:#E4ECE4}.cp:active{transform:scale(.94)}
+.bst{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.bst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px}
+/* 6 彩蛋：别戳了 */
+.poke{position:absolute;left:22px;top:calc(100% + 10px);background:var(--ink);color:#fff;font-size:13.5px;padding:7px 13px;border-radius:10px;white-space:nowrap;pointer-events:none;animation:lkpop .4s var(--spring) both}
+.poke::before{content:"";position:absolute;left:22px;top:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.poke.bye{opacity:0;transform:translateY(-4px);transition:.3s var(--out)}
+@media (prefers-reduced-motion:reduce){.typing .tt,.tl .was,.tl .now,.h2a,.tlr .nd,.poke{transition:none!important;animation:none!important}.tl>div.ding,.tlr .nd.ding,.tlr .nd.ding::after{animation:none!important}}
+
+/* 顶栏放大 20%（2026-12-14 23:04 用户要求） */
+.top{height:82px;font-size:17px;border-radius:22px;padding:0 12px 0 14px}
+.top nav{gap:5px;padding:5px}.top nav a{padding:10px 19px}
+.hlogo{height:65px}.brand{padding-left:10px}
+.tr{gap:22px}.cta{height:48px;padding:0 22px;border-radius:14px;font-size:17px}
+.page{padding-top:118px}section[id]{scroll-margin-top:106px}
+@media (max-width:760px){.top{height:68px;border-radius:18px;font-size:16px}.hlogo{height:53px}.cta{height:43px;padding:0 17px;font-size:15.6px;border-radius:13px}.page{padding-top:100px!important}}
 </style></head><body class="sage">
 <div class="bgtext" id="bg"></div>
 <header class="top" id="top"><a class="brand" href="#" aria-label="李梦境AIGC 首页"><svg xmlns="http://www.w3.org/2000/svg" class="lmj hlogo" viewBox="-4 -4 1500 410" overflow="visible" role="img" aria-label="李梦境AIGC">
@@ -301,11 +374,11 @@ section[id]{scroll-margin-top:90px}
  <h2>16 年的经历</h2>
  <p class="lead">从一线电话客服做起，一路做到服务项目负责人、体验运营专家。现在负责部门的 AI 化转型。</p>
  <div class="tl">
-  <div><small>2011 – 2020</small><b>京东</b><i>一线客服 → 服务项目经理</i><p>8 年 4 个月，6 个岗位。Jshop 机器客服满意度从不到 70% 做到 <em>98%</em>。</p></div>
+  <div><small>2011 – 2020</small><b>京东</b><i>一线客服 → 服务项目经理</i><p>8 年 4 个月，6 个岗位。Jshop 机器客服满意度从<span class="was">不到 70%</span> 做到 <em class="now" data-from="70">98%</em>。</p></div>
   <div><small>2020</small><b>云集</b><i>服务运营专家</i><p>设计平台首个价格防呆体系；自营订单 CPO 同比 <em>−30%</em>。</p></div>
-  <div><small>2020 – 2021</small><b>滴滴 · 橙心优选</b><i>服务体验</i><p>3 个月 0→1 搭全场景服务 SOP；场景 AHT <em>850s → 470s</em>。</p></div>
-  <div><small>2021 – 2022</small><b>阿里 · 盒马</b><i>客户体验专家</i><p>区域 NPS 从 39–42 提到 <em>48</em>，全国排名从垫底到中游。</p></div>
-  <div><small>2022 – 至今</small><b>美团</b><i>体验运营专家 · 部门 AI 化转型负责人</i><p>用 AI 全量分析工单，诊断周期从 2–3 周变成 <em>实时</em>。</p></div>
+  <div><small>2020 – 2021</small><b>滴滴 · 橙心优选</b><i>服务体验</i><p>3 个月 0→1 搭全场景服务 SOP；场景 AHT <em><span class="was">850s</span> → <span class="now" data-from="850">470s</span></em>。</p></div>
+  <div><small>2021 – 2022</small><b>阿里 · 盒马</b><i>客户体验专家</i><p>区域 NPS 从 <span class="was">39–42</span> 提到 <em class="now" data-from="42">48</em>，全国排名从垫底到中游。</p></div>
+  <div><small>2022 – 至今</small><b>美团</b><i>体验运营专家 · 部门 AI 化转型负责人</i><p>用 AI 全量分析工单，诊断周期从 <span class="was">2–3 周</span>变成 <em class="now">实时</em>。</p></div>
  </div>
  <a class="more" href="https://lxf.limengjing.com/">看完整简历 →</a>
 </section>
@@ -334,8 +407,8 @@ section[id]{scroll-margin-top:90px}
  <p class="lead">AI 视频定制、AI 落地经验交流、服务体验咨询，都可以聊。</p>
  <div class="ct2">
   <div class="card"><h3>直接联系</h3>
-   <div class="big"><small>邮箱</small><a href="mailto:1411654789@qq.com">1411654789@qq.com</a></div>
-   <div class="big"><small>微信</small><a href="#" id="wx">bAoNImA</a></div>
+   <div class="big"><small>邮箱</small><a href="mailto:1411654789@qq.com">1411654789@qq.com</a><button class="cp" type="button" data-copy="1411654789@qq.com" aria-label="复制邮箱">复制</button></div>
+   <div class="big"><small>微信</small><a href="#" id="wx" data-copy="bAoNImA">bAoNImA</a><button class="cp" type="button" data-copy="bAoNImA" aria-label="复制微信号">复制</button></div>
   </div>
   <div class="card"><h3>在这些地方看我更新</h3>
    <div class="plats">
@@ -350,14 +423,7 @@ section[id]{scroll-margin-top:90px}
  </div>
 </section>
 <div class="end">还有其他可以帮您的吗？<small>© 2026 李梦境AIGC · limengjing.com</small></div>
-<div class="copy" id="copy">微信号已复制</div>
-<script src="main.js"></script><script src="lmj.js"></script><noscript><style>.hlogo .px,.hlogo .lt,.hlogo .lc{animation:none!important}
-/* 顶栏放大 20%（2026-12-14 23:04 用户要求） */
-.top{height:82px;font-size:17px;border-radius:22px;padding:0 12px 0 14px}
-.top nav{gap:5px;padding:5px}.top nav a{padding:10px 19px}
-.hlogo{height:65px}.brand{padding-left:10px}
-.tr{gap:22px}.cta{height:48px;padding:0 22px;border-radius:14px;font-size:17px}
-.page{padding-top:118px}section[id]{scroll-margin-top:106px}
-@media (max-width:760px){.top{height:68px;border-radius:18px;font-size:16px}.hlogo{height:53px}.cta{height:43px;padding:0 17px;font-size:15.6px;border-radius:13px}.page{padding-top:100px!important}}
+<div class="copy" id="copy" role="status" aria-live="polite">复制好了，等你哦</div>
+<script src="main.js"></script><script src="lmj.js"></script><script src="motion.js"></script><noscript><style>.hlogo .px,.hlogo .lt,.hlogo .lc{animation:none!important}
 </style></noscript>
 </body></html>
